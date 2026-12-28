@@ -1,6 +1,6 @@
-# HELIOS Official Website
+# HELIOS — The Architecture of Light
 
-وب‌سایت رسمی پروژه HELIOS، ساخته‌شده با HTML/CSS/JavaScript خالص و مناسب GitHub Pages.
+وب‌سایت رسمی HELIOS با شعار **The Architecture of Light**؛ ساخته‌شده با HTML/CSS/JavaScript خالص و مناسب GitHub Pages.
 
 ## Pages
 - `index.html`: خانه
