@@ -134,7 +134,8 @@ as $$
 $$;
 
 grant usage on schema public to anon, authenticated;
-revoke execute on function public.helios_is_admin() from anon;\ngrant execute on function public.helios_is_admin() to authenticated;
+revoke execute on function public.helios_is_admin() from anon;
+grant execute on function public.helios_is_admin() to authenticated;
 
 -- Public read access to published website content.
 grant select on public.helios_site_settings to anon, authenticated;
