@@ -1,0 +1,94 @@
+name: HELIOS quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/site.js
+          node --check assets/admin.js
+          node --check assets/site-config.js
+      - name: Validate HTML and local references
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse
+          import sys
+
+          root = Path(".")
+          pages = ["index.html", "features.html", "download.html", "about.html", "support.html", "admin.html"]
+          errors = []
+
+          class Audit(HTMLParser):
+              def __init__(self, path):
+                  super().__init__(convert_charrefs=True)
+                  self.path = path
+                  self.ids = set()
+                  self.references = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if a.get("id"):
+                      if a["id"] in self.ids:
+                          errors.append(f"{self.path}: duplicate id: {a['id']}")
+                      self.ids.add(a["id"])
+                  key = "src" if tag in ("script", "img", "source") else "href" if tag in ("link", "a") else None
+                  if key and a.get(key):
+                      raw = a[key]
+                      parsed = urlparse(raw)
+                      if not parsed.scheme and not raw.startswith(("#", "mailto:", "tel:")):
+                          local = (root / self.path).parent / parsed.path
+                          if parsed.path and not local.exists():
+                              errors.append(f"{self.path}: missing local reference: {raw}")
+
+          for page in pages:
+              path = root / page
+              if not path.exists():
+                  errors.append(f"missing page: {page}")
+                  continue
+              parser = Audit(page)
+              parser.feed(path.read_text(encoding="utf-8"))
+              parser.close()
+              html = path.read_text(encoding="utf-8")
+              if "assets/site.js" not in html or "assets/site-config.js" not in html:
+                  errors.append(f"{page}: required client scripts are not referenced")
+              if page == "admin.html" and 'name="robots" content="noindex,nofollow"' not in html:
+                  errors.append("admin.html: missing noindex directive")
+
+          # No privileged credentials may be stored in public browser files.
+          public_files = [root / "assets/site.js", root / "assets/site-config.js", root / "assets/admin.js"]
+          forbidden = ("service_role", "SUPABASE_SERVICE_ROLE_KEY", "ghp_")
+          for path in public_files:
+              text = path.read_text(encoding="utf-8")
+              for marker in forbidden:
+                  if marker in text:
+                      errors.append(f"{path}: forbidden secret marker found: {marker}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("HTML references, page IDs, admin noindex and public-client secret checks passed.")
+          PY
+      - name: Check public copy for removed base-distribution marketing labels
+        run: |
+          if grep -Ein "KDE neon|KDE Plasma|Ubuntu 24\.04" index.html features.html download.html about.html support.html; then
+            echo "A public marketing page still contains a base-distribution label."
+            exit 1
+          fi
