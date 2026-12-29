@@ -17,12 +17,12 @@ Official HELIOS website, built with HTML, CSS and JavaScript for GitHub Pages.
 - Review privacy-preserving page-view/download event totals and daily trends.
 - Triage user reports and review the private admin activity log.
 
-The admin panel never uploads ISO files. Publish an ISO to GitHub Releases first, then select that asset or paste its direct download URL.
+The admin panel never uploads ISO files. Publish an ISO to GitHub Releases first, then select that asset or paste its direct download URL. Until a dedicated Supabase project is provisioned and configured, admin login, settings, gallery management, analytics and reports remain unavailable; the public static site still renders.
 
 ## Backend setup
-A dedicated Supabase project is required. Do not reuse the Limochat or ZeroConfig projects.
+A dedicated Supabase project is required. Do not reuse the Limochat or ZeroConfig databases. The current owner account has reached the Free plan limit of two active projects, so the HELIOS project could not be provisioned without pausing or upgrading an existing project. No existing project was paused or modified.
 
-1. Create a dedicated Supabase project in the owner's organization.
+1. Free an active project slot safely, or use a separate Supabase account with available Free capacity; then create a dedicated HELIOS project in the EU region.
 2. Run `supabase/helios_setup.sql` once in the new project's SQL Editor.
 3. In Authentication > Users, create the owner account; public signups should remain disabled.
 4. Insert that user's UUID into `public.helios_admins` using the bootstrap SQL at the bottom of `supabase/helios_setup.sql`.
