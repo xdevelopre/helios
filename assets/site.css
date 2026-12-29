@@ -164,3 +164,12 @@ body.theme-light .support-form>p,body.theme-light .support-form-actions small{co
 body.theme-light .support-form-field label{color:#444}
 body.theme-light .support-form-field input,body.theme-light .support-form-field select,body.theme-light .support-form-field textarea{background:#f8f8f8;color:#111;border-color:#ddd}
 @media(max-width:600px){.support-form-grid{grid-template-columns:1fr}.support-form-field.full{grid-column:auto}.support-form-actions{align-items:stretch;flex-direction:column}.support-form-actions .btn{width:100%}}
+
+
+.brand-copy{display:flex;flex-direction:column;line-height:1.15;gap:4px}
+.logo-word{font-size:16px;letter-spacing:2.4px;font-weight:800;color:#f4f4f4}
+.brand-slogan{font-size:9px;color:#777;letter-spacing:.5px;font-weight:500}
+.announcement-banner{padding:9px 18px;text-align:center;border-bottom:1px solid #333;background:#131313;color:#ddd;font-size:12px}
+body.theme-light .logo-word{color:#111}
+body.theme-light .brand-slogan{color:#777}
+body.theme-light .announcement-banner{background:#f0f0f0;border-color:#ddd;color:#333}
