@@ -94,3 +94,31 @@ button{font:inherit}
 @media(max-width:900px){.headin{gap:20px}.nav{gap:17px}.hero-grid{grid-template-columns:1fr 1fr;gap:25px}.feature-grid,.cards{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.wrap{width:min(100% - 30px,1120px)}.header{height:66px}.headin{justify-content:space-between}.brand-logo{width:145px;height:42px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:66px;right:0;left:0;background:#fff;padding:12px 22px 18px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:10px 0;border-bottom:1px solid #eee}.head-actions .btn{display:none}.hero-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:35px;text-align:center}.hero p{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:245px}.hero-logo-stage{min-height:230px;padding:5px}.section{padding:56px 0}.feature-grid,.cards{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:25px}.visual-card{min-height:240px}.bandin{display:block;text-align:center}.bandin .btn{margin-top:18px}.download-panel{display:block;padding:20px}.download-panel .btn{margin-top:16px}.footgrid{grid-template-columns:1fr 1fr;gap:22px}.copyright{display:block}.copyright span{display:block;margin-top:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Horizontal, orbit-like card rails — monochrome HELIOS system */
+.rail-shell{position:relative;margin-top:30px}
+.rail-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
+.rail-arrow{width:38px;height:38px;border:1px solid #111;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:20px;line-height:1;cursor:pointer;transition:background .18s,color .18s}
+.rail-arrow:hover{background:#111;color:#fff}
+.rail-arrow:focus-visible,.nav a:focus-visible,.btn:focus-visible{outline:2px solid #111;outline-offset:3px}
+.feature-grid.card-rail,.cards.card-rail{display:flex!important;flex-flow:row nowrap;align-items:stretch;gap:16px;margin:0;padding:2px 2px 16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-inline:contain;direction:rtl}
+.feature-grid.card-rail::-webkit-scrollbar,.cards.card-rail::-webkit-scrollbar{display:none}
+.card-rail>.feature,.card-rail>.info-card{flex:0 0 min(340px,86vw);width:min(340px,86vw);min-width:0;min-height:220px;scroll-snap-align:start;scroll-snap-stop:always}
+.card-rail>.feature{display:flex;flex-direction:column;align-items:flex-start;padding:25px;border:1px solid #dedede;border-radius:9px;box-shadow:none}
+.card-rail>.feature:hover{border-color:#777;box-shadow:0 8px 22px #0000000a;transform:none}
+.card-rail .ficon{background:#f4f4f4;border:1px solid #e8e8e8;border-radius:7px;color:#111;filter:grayscale(1)}
+.card-rail .info-card{display:flex;flex-direction:column;border:1px solid #dedede;border-radius:9px;box-shadow:none;transition:border-color .18s,box-shadow .18s}
+.card-rail .info-card:hover{border-color:#777;box-shadow:0 8px 22px #0000000a}
+.card-rail .info-art{height:118px;flex:0 0 118px;background:#f1f1f1;color:#111;filter:grayscale(1)}
+.card-rail .info-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:19px}
+.card-rail .info-body p{flex:1}
+.section>.wrap>.rail-shell{margin-top:27px}
+.section .rail-shell+.rail-shell{margin-top:32px}
+@media(min-width:1050px){.card-rail>.feature,.card-rail>.info-card{flex-basis:calc((100% - 32px)/3);width:calc((100% - 32px)/3)}}
+@media(max-width:700px){.rail-shell{margin-top:22px}.rail-controls{margin-bottom:8px}.rail-arrow{width:35px;height:35px}.card-rail>.feature,.card-rail>.info-card{flex-basis:min(300px,84vw);width:min(300px,84vw);min-height:205px}.feature-grid.card-rail,.cards.card-rail{gap:12px;padding-bottom:12px}}
+/* Keep every interface element strictly black, white, or neutral gray */
+.status{background:#eee;color:#222}
+.notice{background:#f4f4f4;border-right-color:#111;color:#333}
+.text-link{color:#111}
+.footer a:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){.feature-grid.card-rail,.cards.card-rail{scroll-behavior:auto}}
