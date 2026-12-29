@@ -1,51 +1,12 @@
-const toggle=document.querySelector('.menu-toggle');
-const nav=document.querySelector('.nav');
-if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});}
-const currentPath=location.pathname.endsWith('/')?location.pathname+'index.html':location.pathname;
-document.querySelectorAll('.nav a').forEach(link=>{const target=new URL(link.href,location.href).pathname;if(target===currentPath)link.classList.add('active');});
-if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(item=>observer.observe(item));}
-else{document.querySelectorAll('.reveal').forEach(item=>item.classList.add('visible'));}
+(()=>{
+const body=document.body;const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');
+if(toggle&&nav)toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+const currentPath=location.pathname.endsWith('/')?location.pathname+'index.html':location.pathname;document.querySelectorAll('.nav a').forEach(link=>{const target=new URL(link.href,location.href).pathname;if(target===currentPath)link.classList.add('active');});
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(item=>observer.observe(item));}else document.querySelectorAll('.reveal').forEach(item=>item.classList.add('visible'));
 document.querySelectorAll('[data-year]').forEach(item=>item.textContent=new Date().getFullYear());
-
-/* Convert feature and content card groups into accessible horizontal rails. */
-document.querySelectorAll('.feature-grid,.cards').forEach((rail,index)=>{
-  if(rail.children.length<2)return;
-  rail.classList.add('card-rail');
-  rail.tabIndex=0;
-  rail.setAttribute('role','region');
-  rail.setAttribute('aria-label','کارت‌های افقی HELIOS');
-  const shell=document.createElement('div');
-  shell.className='rail-shell';
-  rail.parentNode.insertBefore(shell,rail);
-  shell.appendChild(rail);
-
-  const controls=document.createElement('div');
-  controls.className='rail-controls';
-  controls.setAttribute('aria-label','پیمایش کارت‌ها');
-
-  const previous=document.createElement('button');
-  previous.type='button';
-  previous.className='rail-arrow';
-  previous.textContent='›';
-  previous.setAttribute('aria-label','کارت‌های قبلی');
-
-  const next=document.createElement('button');
-  next.type='button';
-  next.className='rail-arrow';
-  next.textContent='‹';
-  next.setAttribute('aria-label','کارت‌های بعدی');
-
-  const step=()=>Math.max(260,Math.round(rail.clientWidth*.78));
-  previous.addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
-  next.addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
-  controls.append(previous,next);
-  shell.insertBefore(controls,rail);
-
-  const updateControls=()=>{controls.hidden=rail.scrollWidth<=rail.clientWidth+4;};
-  requestAnimationFrame(updateControls);
-  window.addEventListener('resize',updateControls,{passive:true});
-  rail.addEventListener('keydown',event=>{
-    if(event.key==='ArrowLeft'){event.preventDefault();rail.scrollBy({left:-step(),behavior:'smooth'});}
-    if(event.key==='ArrowRight'){event.preventDefault();rail.scrollBy({left:step(),behavior:'smooth'});}
-  });
-});
+const translations={en:{'خانه':'Home','ویژگی‌ها':'Features','دریافت HELIOS':'Get HELIOS','دربارهٔ ما':'About','پشتیبانی':'Support','دریافت سیستم‌عامل':'Get HELIOS','یک دنیای تازه،':'A new world,','روی دسکتاپ شما.':'on your desktop.','با HELIOS آشنا شوید ←':'Discover HELIOS →','وضعیت دریافت':'Download status','چرا HELIOS؟':'Why HELIOS?','برای تجربه‌ای که متعلق به شماست':'An experience that belongs to you','طراحی متمرکز':'Focused design','قدرت KDE Plasma':'The power of KDE Plasma','ریشه در لینوکس':'Rooted in Linux','یک پروژهٔ مستقل':'An independent project','فراتر از یک ظاهر تازه':'Beyond a new look','بیشتر دربارهٔ پروژه ←':'More about the project →','کاوش':'Explore','راهنما':'Resources','پروژه':'Project','تغییر پوسته':'Theme','پوسته':'Theme','در حال آماده‌سازی انتشار عمومی':'Preparing public release','انتخاب نسخه':'Choose a version','بررسی فایل':'Verify the file','ساخت USB':'Create a USB drive','مخزن GitHub':'GitHub repository','گزارش مشکل':'Report an issue','انتشارها':'Releases','پرسش‌های متداول':'Frequently asked questions'},ar:{'خانه':'الرئيسية','ویژگی‌ها':'الميزات','دریافت HELIOS':'تنزيل HELIOS','دربارهٔ ما':'حول المشروع','پشتیبانی':'الدعم','دریافت سیستم‌عامل':'تنزيل النظام','یک دنیای تازه،':'عالم جديد،','روی دسکتاپ شما.':'على سطح مكتبك.','با HELIOS آشنا شوید ←':'اكتشف HELIOS ←','وضعیت دریافت':'حالة التنزيل','چرا HELIOS؟':'لماذا HELIOS؟','برای تجربه‌ای که متعلق به شماست':'تجربة تناسبك','طراحی متمرکز':'تصميم مدروس','قدرت KDE Plasma':'قوة KDE Plasma','ریشه در لینوکس':'جذور لينكس','یک پروژهٔ مستقل':'مشروع مستقل','فراتر از یک ظاهر تازه':'أكثر من مظهر جديد','بیشتر دربارهٔ پروژه ←':'المزيد عن المشروع ←','کاوش':'استكشف','راهنما':'المساعدة','پروژه':'المشروع','تغییر پوسته':'المظهر','پوسته':'المظهر','در حال آماده‌سازی انتشار عمومی':'جارٍ تجهيز الإصدار العام','انتخاب نسخه':'اختر الإصدار','بررسی فایل':'تحقق من الملف','ساخت USB':'إنشاء USB','مخزن GitHub':'مستودع GitHub','گزارش مشکل':'الإبلاغ عن مشكلة','انتشارها':'الإصدارات','پرسش‌های متداول':'الأسئلة الشائعة'},zh:{'خانه':'首页','ویژگی‌ها':'功能','دریافت HELIOS':'获取 HELIOS','دربارهٔ ما':'关于','پشتیبانی':'支持','دریافت سیستم‌عامل':'获取系统','یک دنیای تازه،':'一个全新的世界，','روی دسکتاپ شما.':'就在你的桌面上。','با HELIOS آشنا شوید ←':'了解 HELIOS →','وضعیت دریافت':'下载状态','چرا HELIOS؟':'为什么选择 HELIOS？','برای تجربه‌ای که متعلق به شماست':'属于你的体验','طراحی متمرکز':'专注设计','قدرت KDE Plasma':'KDE Plasma 的强大功能','ریشه در لینوکس':'源自 Linux','یک پروژهٔ مستقل':'独立项目','فراتر از یک ظاهر تازه':'不止于全新外观','بیشتر دربارهٔ پروژه ←':'了解更多 →','کاوش':'探索','راهنما':'资源','پروژه':'项目','تغییر پوسته':'主题','پوسته':'主题','در حال آماده‌سازی انتشار عمومی':'正在准备公开发布','انتخاب نسخه':'选择版本','بررسی فایل':'验证文件','ساخت USB':'创建 USB','مخزن GitHub':'GitHub 仓库','گزارش مشکل':'报告问题','انتشارها':'发行版本','پرسش‌های متداول':'常见问题'}};
+const originalNodes=[...document.querySelectorAll('body *')].filter(el=>el.children.length===0&&el.textContent.trim()).map(el=>({el,text:el.textContent}));function setLanguage(lang){const dict=translations[lang]||{};originalNodes.forEach(({el,text})=>{const key=text.trim();if(dict[key])el.textContent=text.replace(key,dict[key]);});document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'||lang==='ar'?'rtl':'ltr';document.body.classList.toggle('is-ltr',lang==='en'||lang==='zh');}
+const langSelect=document.querySelector('[data-language]');if(langSelect)langSelect.addEventListener('change',()=>setLanguage(langSelect.value));
+const themeButton=document.querySelector('[data-theme-toggle]');if(themeButton)themeButton.addEventListener('click',()=>{const light=body.classList.toggle('theme-light');themeButton.querySelector('.theme-glyph').textContent=light?'☾':'◐';const label=themeButton.querySelector('[data-theme-label]');if(label)label.textContent=langSelect?.value==='en'?'Theme':langSelect?.value==='ar'?'المظهر':langSelect?.value==='zh'?'主题':'پوسته';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',light?'#ffffff':'#080808');});
+document.querySelectorAll('.feature-grid,.cards').forEach(rail=>{if(rail.children.length<2)return;rail.classList.add('card-rail');rail.tabIndex=0;rail.setAttribute('role','region');rail.setAttribute('aria-label','HELIOS cards');const shell=document.createElement('div');shell.className='rail-shell';rail.parentNode.insertBefore(shell,rail);shell.appendChild(rail);const controls=document.createElement('div');controls.className='rail-controls';const prev=document.createElement('button');prev.type='button';prev.className='rail-arrow';prev.textContent='›';prev.setAttribute('aria-label','Previous cards');const next=document.createElement('button');next.type='button';next.className='rail-arrow';next.textContent='‹';next.setAttribute('aria-label','Next cards');const step=()=>Math.max(260,Math.round(rail.clientWidth*.78));prev.onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});next.onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});controls.append(prev,next);shell.insertBefore(controls,rail);});
+})();
