@@ -122,3 +122,17 @@ button{font:inherit}
 .text-link{color:#111}
 .footer a:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){.feature-grid.card-rail,.cards.card-rail{scroll-behavior:auto}}
+
+/* v3: ensure the horizontal rail is visibly different on desktop too */
+.feature-grid.card-rail,.cards.card-rail{direction:ltr;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#777 #eee;padding:4px 2px 18px}
+.feature-grid.card-rail::-webkit-scrollbar,.cards.card-rail::-webkit-scrollbar{display:block;height:5px}
+.feature-grid.card-rail::-webkit-scrollbar-track,.cards.card-rail::-webkit-scrollbar-track{background:#eee}
+.feature-grid.card-rail::-webkit-scrollbar-thumb,.cards.card-rail::-webkit-scrollbar-thumb{background:#777;border-radius:8px}
+.card-rail>.feature,.card-rail>.info-card{direction:rtl;flex:0 0 min(460px,82vw);width:min(460px,82vw);min-height:250px}
+.card-rail>.feature{border-radius:8px;background:#fff}
+.card-rail>.info-card{border-radius:8px}
+.rail-controls{display:flex!important}
+.rail-arrow{font-size:23px}
+@media(min-width:1050px){.card-rail>.feature,.card-rail>.info-card{flex-basis:46%;width:46%}}
+@media(min-width:701px) and (max-width:1049px){.card-rail>.feature,.card-rail>.info-card{flex-basis:58%;width:58%}}
+@media(max-width:700px){.card-rail>.feature,.card-rail>.info-card{flex-basis:min(320px,84vw);width:min(320px,84vw);min-height:225px}}
