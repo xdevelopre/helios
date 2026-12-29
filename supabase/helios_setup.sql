@@ -38,7 +38,7 @@ create table if not exists public.helios_desktop_screenshots (
   constraint helios_image_source_valid check (
     (source_type = 'storage' and object_path is not null and image_url is null)
     or
-    (source_type = 'repo' and object_path is null and image_url ~ '^https://')
+    (source_type = 'repo' and object_path is null and image_url is not null and image_url ~ '^https://')
   )
 );
 create unique index if not exists helios_screenshots_object_path_unique
