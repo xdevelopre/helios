@@ -169,17 +169,43 @@ $("#iso-form").addEventListener("submit",async e=>{
 });
 function addTable(parent,headers,rows){const wrap=node("div","data-table"),table=node("table"),thead=node("thead"),tr=node("tr");headers.forEach(h=>tr.append(node("th","",h)));thead.append(tr);const tbody=node("tbody");rows.forEach(row=>{const tr=node("tr");row.forEach(v=>tr.append(node("td","",safe(v))));tbody.append(tr)});table.append(thead,tbody);wrap.append(table);parent.replaceChildren(wrap)}
 async function loadAnalytics(){
-  if(!db)return;const days=Number($("#analytics-range").value||30),since=new Date(Date.now()-days*86400000).toISOString();
-  const [events,reports]=await Promise.all([db.from("helios_analytics_events").select("event_type,page_path,release_tag,created_at").gte("created_at",since).order("created_at",{ascending:true}).limit(20000),db.from("helios_reports").select("id,status",{count:"exact"})]);
-  if(events.error){toast("خواندن آمار ناموفق بود: "+events.error.message);return}
-  const list=events.data||[];const views=list.filter(x=>x.event_type==="page_view").length,downloads=list.filter(x=>x.event_type==="download_click").length;
-  $("#stat-views").textContent=views.toLocaleString("fa-IR");$("#stat-downloads").textContent=downloads.toLocaleString("fa-IR");$("#stat-reports").textContent=(reports.count??reports.data?.length??0).toLocaleString("fa-IR");$("#stat-new-reports").textContent=(reports.data||[]).filter(x=>x.status==="new").length.toLocaleString("fa-IR");
-  const daysData=[];for(let i=days-1;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const key=d.toISOString().slice(0,10);daysData.push({key,views:0,downloads:0})}
-  const map=new Map(daysData.map(d=>[d.key,d]));list.forEach(e=>{const d=map.get(String(e.created_at).slice(0,10));if(d){if(e.event_type==="page_view")d.views++;if(e.event_type==="download_click")d.downloads++}});
-  const max=Math.max(1,...daysData.flatMap(d=>[d.views,d.downloads]));const chart=$("#analytics-chart");chart.replaceChildren();
-  daysData.forEach(d=>{const col=node("div","chart-day"),bars=node("div","chart-bars");const v=node("div","chart-bar");v.style.height=Math.max(2,Math.round(d.views/max*100))+"%";v.title="بازدید: "+d.views;const dl=node("div","chart-bar download");dl.style.height=Math.max(2,Math.round(d.downloads/max*100))+"%";dl.title="دانلود: "+d.downloads;bars.append(v,dl);col.append(bars,node("label","",new Intl.DateTimeFormat("fa-IR",{day:"numeric",month:"numeric"}).format(new Date(d.key+"T12:00:00"))));chart.append(col)});
-  const pages=new Map();list.filter(e=>e.event_type==="page_view").forEach(e=>pages.set(e.page_path||"/",(pages.get(e.page_path||"/")||0)+1));
-  const top=Array.from(pages.entries()).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([p,n])=>[p,n.toLocaleString("fa-IR")]);const topEl=$("#top-pages");if(top.length)addTable(topEl,["مسیر صفحه","بازدید"],top);else topEl.replaceChildren(node("p","muted","در این بازه بازدیدی ثبت نشده است."));
+  if(!db)return;
+  const days=Number($("#analytics-range").value||30),since=new Date(Date.now()-days*86400000).toISOString();
+  const [events,views,downloads,totalReports,newReports]=await Promise.all([
+    db.from("helios_analytics_events").select("event_type,page_path,created_at").gte("created_at",since).order("created_at",{ascending:true}).limit(20000),
+    db.from("helios_analytics_events").select("id",{count:"exact",head:true}).eq("event_type","page_view").gte("created_at",since),
+    db.from("helios_analytics_events").select("id",{count:"exact",head:true}).eq("event_type","download_click").gte("created_at",since),
+    db.from("helios_reports").select("id",{count:"exact",head:true}),
+    db.from("helios_reports").select("id",{count:"exact",head:true}).eq("status","new")
+  ]);
+  if(events.error||views.error||downloads.error||totalReports.error||newReports.error){toast("خواندن آمار کامل نشد: "+[events,views,downloads,totalReports,newReports].map(x=>x.error?.message).filter(Boolean).join(" | "));return}
+  const list=events.data||[];
+  $("#stat-views").textContent=Number(views.count||0).toLocaleString("fa-IR");
+  $("#stat-downloads").textContent=Number(downloads.count||0).toLocaleString("fa-IR");
+  $("#stat-reports").textContent=Number(totalReports.count||0).toLocaleString("fa-IR");
+  $("#stat-new-reports").textContent=Number(newReports.count||0).toLocaleString("fa-IR");
+  const daysData=[];
+  const now=new Date();
+  for(let i=days-1;i>=0;i--){
+    const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()-i));
+    const key=d.toISOString().slice(0,10);
+    daysData.push({key,views:0,downloads:0});
+  }
+  const map=new Map(daysData.map(d=>[d.key,d]));
+  list.forEach(e=>{const d=map.get(String(e.created_at).slice(0,10));if(d){if(e.event_type==="page_view")d.views++;if(e.event_type==="download_click")d.downloads++}});
+  const max=Math.max(1,...daysData.flatMap(d=>[d.views,d.downloads]));
+  const chart=$("#analytics-chart");chart.replaceChildren();
+  daysData.forEach(d=>{
+    const col=node("div","chart-day"),bars=node("div","chart-bars");
+    const v=node("div","chart-bar");v.style.height=Math.max(2,Math.round(d.views/max*100))+"%";v.title="بازدید: "+d.views;
+    const dl=node("div","chart-bar download");dl.style.height=Math.max(2,Math.round(d.downloads/max*100))+"%";dl.title="دانلود: "+d.downloads;
+    bars.append(v,dl);col.append(bars,node("label","",new Intl.DateTimeFormat("fa-IR",{day:"numeric",month:"numeric"}).format(new Date(d.key+"T12:00:00"))));chart.append(col);
+  });
+  const pages=new Map();
+  list.filter(e=>e.event_type==="page_view").forEach(e=>pages.set(e.page_path||"/",(pages.get(e.page_path||"/")||0)+1));
+  const top=Array.from(pages.entries()).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([p,n])=>[p,n.toLocaleString("fa-IR")]);
+  const topEl=$("#top-pages");
+  if(top.length)addTable(topEl,["مسیر صفحه","بازدید"],top);else topEl.replaceChildren(node("p","muted","در این بازه بازدیدی ثبت نشده است."));
   markUpdated();
 }
 $("#analytics-range").addEventListener("change",loadAnalytics);$("#refresh-analytics").addEventListener("click",loadAnalytics);
