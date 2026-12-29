@@ -163,3 +163,10 @@ body.theme-light .footer{background:#080808;color:#ddd}body.theme-light .band{ba
 @media(max-width:1050px){.hero-grid{grid-template-columns:1fr 1fr;gap:28px}.headin{gap:16px}.head-tools{margin-inline-start:0}}
 @media(max-width:700px){.head-tools{gap:5px}.tool-button,.language-wrap{height:36px;padding:0 8px}.tool-label{display:none}.language-select{max-width:74px}.hero-grid{grid-template-columns:1fr;gap:20px;min-height:0}.desktop-showcase{max-width:none}.desktop-shot{border-radius:9px}.hero-art{min-height:0}.hero .reveal:first-child{text-align:center}.hero-actions{justify-content:center}.secondary-shot{min-height:210px}.headin{gap:9px}.brand-logo{width:120px}.nav.open{background:#0b0b0b;border-color:#333}.nav.open a{color:#ddd;border-color:#222}body.theme-light .nav.open{background:#fff}body.theme-light .nav.open a{color:#333;border-color:#eee}}
 @media(prefers-reduced-motion:reduce){.tool-button,.language-wrap,.reveal{transition:none!important}}
+
+/* Smooth theme transitions */
+body,.header,.section,.page-hero,.feature,.info-card,.download-panel,.tool-button,.language-wrap,.footer,.band,.notice,.status{transition:background-color .32s ease,color .32s ease,border-color .32s ease}
+.theme-glyph{display:inline-block;transition:transform .35s ease}.theme-toggle:hover .theme-glyph{transform:rotate(35deg) scale(1.08)}
+.desktop-shot{transition:transform .55s ease,box-shadow .55s ease}.desktop-showcase:hover .desktop-shot{transform:translateY(-3px);box-shadow:0 34px 90px #000b}
+.is-ltr .desktop-showcase figcaption{text-align:left}
+@media(prefers-reduced-motion:reduce){body,.header,.section,.page-hero,.feature,.info-card,.download-panel,.tool-button,.language-wrap,.footer,.band,.notice,.status,.theme-glyph,.desktop-shot{transition:none!important}}
