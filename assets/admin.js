@@ -151,16 +151,16 @@ async function loadActiveIso(){
 }
 $("#iso-form").addEventListener("submit",async e=>{
   e.preventDefault();message("iso-message","در حال ذخیره…");
-  const direct=$("input[name='iso-mode']:checked")?.value==="direct";let releaseId=null,downloadUrl="",releaseUrl="";
+  const direct=$("input[name='iso-mode']:checked")?.value==="direct";let releaseId=null,downloadUrl="",releaseUrl="",publishedAt=null;
   if(direct){downloadUrl=safeExternal($("#direct-download-url").value.trim());releaseUrl=safeExternal($("#direct-release-url").value.trim()||"https://github.com/"+REPO+"/releases");if(!downloadUrl){message("iso-message","لینک مستقیم باید معتبر و با HTTPS باشد.",true);return}const path=new URL(downloadUrl).pathname;if(!/\.iso$/i.test(path)){message("iso-message","لینک باید مستقیماً به فایلی با پسوند .iso برسد.",true);return}}
   else{
     const release=githubReleases.find(r=>String(r.id)===$("#release-picker").value);const asset=release?.assets?.find(a=>String(a.id)===$("#asset-picker").value);
     if(!release||!asset){message("iso-message","ابتدا یک انتشار و فایل ISO معتبر انتخاب کنید.",true);return}
-    releaseId=Number(release.id);downloadUrl=safeExternal(asset.browser_download_url);releaseUrl=safeExternal(release.html_url);
+    releaseId=Number(release.id);publishedAt=release.published_at||release.created_at||null;downloadUrl=safeExternal(asset.browser_download_url);releaseUrl=safeExternal(release.html_url);
     if(!downloadUrl||!releaseUrl){message("iso-message","لینک دریافت Release معتبر نیست.",true);return}
   }
   const sha=$("#iso-sha").value.trim().toLowerCase();if(sha&&!/^[a-f0-9]{64}$/.test(sha)){message("iso-message","SHA256 باید دقیقاً ۶۴ رقم هگزادسیمال باشد.",true);return}
-  const record={id:1,release_id:releaseId,release_tag:$("#iso-version").value.trim(),release_name:$("#iso-release-name").value.trim(),asset_name:$("#iso-filename").value.trim(),download_url:downloadUrl,release_url:releaseUrl,size_bytes:Number($("#iso-size").value)||0,architecture:$("#iso-architecture").value,sha256:sha,cover_image_url:$("#iso-cover").value||null,release_notes:$("#iso-notes").value.trim(),published_at:new Date().toISOString(),is_published:$("#iso-published").checked,updated_at:new Date().toISOString()};
+  const record={id:1,release_id:releaseId,release_tag:$("#iso-version").value.trim(),release_name:$("#iso-release-name").value.trim(),asset_name:$("#iso-filename").value.trim(),download_url:downloadUrl,release_url:releaseUrl,size_bytes:Number($("#iso-size").value)||0,architecture:$("#iso-architecture").value,sha256:sha,cover_image_url:$("#iso-cover").value||null,release_notes:$("#iso-notes").value.trim(),published_at:publishedAt||new Date().toISOString(),is_published:$("#iso-published").checked,updated_at:new Date().toISOString()};
   if(!record.release_tag||!record.release_name||!record.asset_name){message("iso-message","نسخه، نام انتشار و نام فایل الزامی هستند.",true);return}
   const {error}=await db.from("helios_active_iso").upsert(record,{onConflict:"id"});
   if(error){message("iso-message","ذخیره نسخه ناموفق بود: "+error.message,true);return}
