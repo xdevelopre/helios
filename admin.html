@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#070707">
+<title>HELIOS Admin — Control Center</title>
+<link rel="icon" type="image/webp" href="assets/helios-logo.webp">
+<link rel="stylesheet" href="assets/admin.css?v=20261229-helio3">
+</head>
+<body>
+<div class="admin-shell">
+<header class="admin-topbar"><a class="admin-brand" href="index.html"><img src="assets/helios-logo.webp" alt="HELIOS"><span>HELIOS <small>CONTROL CENTER</small></span></a><div class="topbar-right"><span class="secure-pill"><i></i> PRIVATE AREA</span><a class="back-link" href="index.html">مشاهدهٔ سایت ↗</a></div></header>
+<main class="admin-main">
+<section id="connection-setup" class="setup-notice">
+<span class="setup-icon">◇</span><div><h1>راه‌اندازی اتصال مدیریت</h1><p>برای فعال‌شدن پنل، پروژهٔ مستقل HELIOS در Supabase باید ایجاد شود و URL و کلید Publishable آن در فایل عمومی تنظیمات قرار گیرد. تا آن زمان، هیچ بخش مدیریتی یا ذخیره‌سازی ساختگی نمایش داده نمی‌شود.</p><code>assets/site-config.js</code></div>
+</section>
+<section id="login-view" class="login-layout hidden">
+<div class="login-art"><div class="orb"></div><span class="login-kicker">THE ARCHITECTURE OF LIGHT</span><h1>HELIOS<br>CONTROL CENTER</h1><p>مدیریت وب‌سایت، تصاویر، انتشار، آمار و گزارش‌ها.</p><div class="login-art-foot">01 / PRIVATE ADMIN AREA</div></div>
+<form id="login-form" class="login-card">
+<div class="eyebrow">SECURE ACCESS</div><h2>ورود مدیر</h2><p>با حساب مدیریتی تأییدشده وارد شوید.</p>
+<label for="admin-email">ایمیل مدیر</label><input id="admin-email" type="email" autocomplete="username" required placeholder="admin@example.com">
+<label for="admin-password">گذرواژه</label><input id="admin-password" type="password" autocomplete="current-password" required placeholder="••••••••••••">
+<button class="primary-button" type="submit">ورود به پنل <span>←</span></button>
+<p id="login-message" class="form-message" role="status"></p><small>ثبت‌نام عمومی در این پنل غیرفعال است.</small>
+</form>
+</section>
+<section id="dashboard" class="dashboard hidden">
+<aside class="sidebar">
+<div class="sidebar-caption">WORKSPACE</div>
+<button class="side-link active" data-panel="overview"><span>⌂</span> نمای کلی</button>
+<button class="side-link" data-panel="settings"><span>⚙</span> تنظیمات سایت</button>
+<button class="side-link" data-panel="gallery"><span>▧</span> تصاویر محیط</button>
+<button class="side-link" data-panel="iso"><span>⇩</span> انتخاب ISO</button>
+<button class="side-link" data-panel="analytics"><span>▥</span> آمار بازدید و دانلود</button>
+<button class="side-link" data-panel="reports"><span>✉</span> گزارش‌ها <b id="new-report-count" class="count-badge hidden">0</b></button>
+<div class="sidebar-bottom"><div class="admin-indicator"><i></i><span id="admin-email-label">مدیر واردشده</span></div><button id="logout-button" class="logout-button">خروج از حساب ↗</button></div>
+</aside>
+<div class="workspace">
+<div class="workspace-head"><div><div class="eyebrow">HELIOS / ADMINISTRATION</div><h1 id="workspace-title">نمای کلی</h1></div><div class="head-meta"><span id="last-updated">—</span><span class="secure-pill"><i></i> اتصال امن</span></div></div>
+<section id="panel-overview" class="panel active">
+<div class="welcome-card"><div><div class="eyebrow">CONTROL CENTER</div><h2>مدیریت متمرکز HELIOS</h2><p>وضعیت سایت، تصاویر، نسخهٔ فعال، آمار و پیام‌های دریافتی را در یک محیط مدیریت کنید.</p></div><div class="welcome-mark">H</div></div>
+<div class="overview-grid">
+<article class="overview-card"><span class="card-icon">⚙</span><small>01 / SITE</small><h3>تنظیمات سایت</h3><p>نام، شعار، عنوان اصلی و پیام اطلاع‌رسانی.</p><button class="text-button" data-go="settings">باز کردن تنظیمات ←</button></article>
+<article class="overview-card"><span class="card-icon">▧</span><small>02 / MEDIA</small><h3>تصاویر محیط</h3><p>انتخاب تصویر از مخزن یا بارگذاری تصویر جدید.</p><button class="text-button" data-go="gallery">مدیریت تصاویر ←</button></article>
+<article class="overview-card"><span class="card-icon">⇩</span><small>03 / RELEASE</small><h3>نسخهٔ فعال</h3><p>انتخاب فایل ISO از GitHub Releases یا لینک مستقیم.</p><button class="text-button" data-go="iso">انتخاب نسخه ←</button></article>
+<article class="overview-card"><span class="card-icon">▥</span><small>04 / ANALYTICS</small><h3>آمار سایت</h3><p>روند بازدید صفحات و کلیک‌های دانلود.</p><button class="text-button" data-go="analytics">مشاهدهٔ آمار ←</button></article>
+<article class="overview-card"><span class="card-icon">✉</span><small>05 / INBOX</small><h3>گزارش‌ها</h3><p>دریافت و پیگیری پیام‌های کاربران.</p><button class="text-button" data-go="reports">صندوق گزارش‌ها ←</button></article>
+</div>
+<div class="notice-line"><span>i</span><p>فایل ISO در پنل آپلود نمی‌شود. ابتدا در GitHub Releases منتشرش کنید، سپس نسخه و فایل را انتخاب کنید. آمار نیز بدون ذخیرهٔ IP بازدیدکنندگان ثبت می‌شود.</p></div>
+<div class="activity-card"><div class="card-heading"><h2>آخرین فعالیت‌های مدیریتی</h2><span>RECENT ACTIVITY</span></div><div id="recent-activity" class="activity-list"><p class="muted">هنوز فعالیتی ثبت نشده است.</p></div></div>
+</section>
+<section id="panel-settings" class="panel">
+<div class="panel-intro"><h2>تنظیمات عمومی وب‌سایت</h2><p>تنظیمات ذخیره‌شده در این بخش در صفحات عمومی استفاده می‌شوند.</p></div>
+<form id="settings-form" class="form-card">
+<div class="form-grid">
+<div class="field"><label for="setting-site-name">نام سایت</label><input id="setting-site-name" name="site_name" maxlength="60" required></div>
+<div class="field"><label for="setting-tagline">شعار رسمی</label><input id="setting-tagline" name="tagline" maxlength="100" required></div>
+<div class="field field-wide"><label for="setting-hero-title">عنوان صفحهٔ اصلی</label><input id="setting-hero-title" name="hero_title" maxlength="150" required></div>
+<div class="field field-wide"><label for="setting-hero-description">توضیح صفحهٔ اصلی</label><textarea id="setting-hero-description" name="hero_description" rows="3" maxlength="500" required></textarea></div>
+<div class="field field-wide"><label for="setting-announcement">پیام اطلاع‌رسانی اختیاری</label><textarea id="setting-announcement" name="announcement" rows="2" maxlength="300"></textarea></div>
+</div><div class="form-actions"><span id="settings-message" class="inline-message"></span><button class="primary-button" type="submit">ذخیرهٔ تنظیمات</button></div>
+</form></section>
+<section id="panel-gallery" class="panel">
+<div class="panel-intro"><h2>مدیریت تصاویر محیط</h2><p>تصاویر PNG، JPG و WebP تا حجم ۸ مگابایت. می‌توانید از مخزن GitHub انتخاب کنید یا تصویر تازه‌ای بارگذاری کنید.</p></div>
+<div class="media-tools">
+<div class="form-card media-source"><div class="eyebrow">SOURCE A / GITHUB REPOSITORY</div><h3>انتخاب تصویر از مخزن</h3><p class="muted">تصاویر موجود در پوشهٔ assets مخزن HELIOS نمایش داده می‌شوند.</p><button id="load-repo-images" class="secondary-button" type="button">بارگذاری فهرست تصاویر مخزن</button><div id="repo-image-picker" class="repo-image-grid"></div></div>
+<div class="form-card media-source"><div class="eyebrow">SOURCE B / UPLOAD</div><h3>بارگذاری تصویر جدید</h3><p class="muted">تصویر در فضای ذخیره‌سازی اختصاصی HELIOS قرار می‌گیرد؛ فایل ISO اینجا بارگذاری نمی‌شود.</p><label class="upload-zone" for="image-upload"><span>＋</span><b>انتخاب تصویر</b><small>PNG · JPG · WEBP · حداکثر ۸MB</small></label><input id="image-upload" class="hidden" type="file" accept="image/png,image/jpeg,image/webp"><p id="upload-message" class="inline-message"></p></div>
+</div>
+<div class="card-heading"><h3>تصاویر فعال در وب‌سایت</h3><span id="gallery-count">0 IMAGES</span></div><div id="gallery-admin-list" class="gallery-admin-list"><p class="muted">در حال بارگذاری…</p></div>
+</section>
+<section id="panel-iso" class="panel">
+<div class="panel-intro"><h2>انتخاب نسخهٔ رسمی ISO</h2><p>فایل ISO را ابتدا در GitHub Releases منتشر کنید؛ سپس از فهرست انتخاب کنید یا لینک مستقیم دانلود را وارد کنید.</p></div>
+<div class="form-card">
+<div class="mode-switch"><label><input type="radio" name="iso-mode" value="github" checked> انتخاب از GitHub Releases</label><label><input type="radio" name="iso-mode" value="direct"> واردکردن لینک دانلود</label></div>
+<div id="github-iso-mode" class="mode-content">
+<div class="row-field"><div class="field"><label for="release-picker">انتخاب انتشار</label><select id="release-picker"><option value="">در حال دریافت Releaseها…</option></select></div><button id="refresh-releases" type="button" class="secondary-button">↻ تازه‌سازی</button></div>
+<div class="field"><label for="asset-picker">فایل ISO در انتشار انتخاب‌شده</label><select id="asset-picker" disabled><option value="">ابتدا یک انتشار انتخاب کنید</option></select></div>
+<p id="release-fetch-message" class="inline-message"></p>
+</div>
+<div id="direct-iso-mode" class="mode-content hidden">
+<div class="field"><label for="direct-download-url">لینک مستقیم دانلود فایل ISO</label><input id="direct-download-url" type="url" placeholder="https://…/HELIOS.iso" inputmode="url"></div>
+<div class="field"><label for="direct-release-url">لینک صفحهٔ انتشار یا منبع فایل</label><input id="direct-release-url" type="url" placeholder="https://github.com/xdevelopre/helios/releases"></div>
+<p class="muted">لینک باید HTTPS باشد و به یک فایل ISO واقعی برسد. نام فایل را از انتهای لینک استخراج می‌کنیم؛ در صورت نیاز قابل ویرایش است.</p>
+</div>
+</div>
+<form id="iso-form" class="form-card">
+<div class="card-heading"><h3>مشخصات نسخه</h3><span>RELEASE METADATA</span></div>
+<div class="form-grid">
+<div class="field"><label for="iso-version">نسخه / Tag</label><input id="iso-version" required maxlength="80" placeholder="1.0.0"></div>
+<div class="field"><label for="iso-release-name">نام نمایشی نسخه</label><input id="iso-release-name" required maxlength="120" placeholder="HELIOS 1.0.0"></div>
+<div class="field field-wide"><label for="iso-filename">نام فایل ISO</label><input id="iso-filename" required maxlength="180" placeholder="HELIOS-1.0.0.iso"></div>
+<div class="field"><label for="iso-size">حجم فایل (بایت)</label><input id="iso-size" type="number" min="0" step="1" required></div>
+<div class="field"><label for="iso-architecture">معماری</label><select id="iso-architecture"><option value="x86_64">x86_64</option><option value="aarch64">aarch64</option><option value="all">Universal</option></select></div>
+<div class="field field-wide"><label for="iso-sha">SHA256 (اختیاری، اما توصیه‌شده)</label><input id="iso-sha" maxlength="64" pattern="[A-Fa-f0-9]{64}" placeholder="64 hexadecimal characters"></div>
+<div class="field field-wide"><label for="iso-cover">تصویر شاخص نسخه (اختیاری)</label><select id="iso-cover"><option value="">استفاده از تصویر پیش‌فرض HELIOS</option></select></div>
+<div class="field field-wide"><label for="iso-notes">یادداشت انتشار</label><textarea id="iso-notes" rows="4" maxlength="5000"></textarea></div>
+</div>
+<div class="publish-row"><label class="toggle-label"><input id="iso-published" type="checkbox" checked><span>نمایش این نسخه در سایت به‌عنوان ISO فعال</span></label><span id="iso-message" class="inline-message"></span><button class="primary-button" type="submit">ذخیره و انتشار در سایت</button></div>
+</form>
+<div class="notice-line"><span>!</span><p>این عملیات فقط اطلاعات و لینک دانلود را در پایگاه داده ذخیره می‌کند؛ فایل ISO به Supabase منتقل نمی‌شود و انتشار GitHub را هم تغییر نمی‌دهد.</p></div>
+</section>
+<section id="panel-analytics" class="panel">
+<div class="panel-intro"><h2>آمار بازدید و دانلود</h2><p>آمار بر پایهٔ رویدادهای ثبت‌شده در وب‌سایت است. IP، ایمیل یا شناسهٔ شخصی بازدیدکنندگان ذخیره نمی‌شود.</p></div>
+<div class="analytics-toolbar"><label>بازهٔ آماری <select id="analytics-range"><option value="7">۷ روز اخیر</option><option value="30" selected>۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option></select></label><button id="refresh-analytics" class="secondary-button" type="button">↻ تازه‌سازی آمار</button></div>
+<div class="stats-grid">
+<article class="stat-card"><small>PAGE VIEWS</small><strong id="stat-views">—</strong><span>بازدید صفحه</span></article>
+<article class="stat-card"><small>DOWNLOAD CLICKS</small><strong id="stat-downloads">—</strong><span>کلیک دانلود ISO</span></article>
+<article class="stat-card"><small>REPORTS</small><strong id="stat-reports">—</strong><span>کل گزارش‌ها</span></article>
+<article class="stat-card"><small>NEW REPORTS</small><strong id="stat-new-reports">—</strong><span>گزارش‌های جدید</span></article>
+</div>
+<div class="chart-card"><div class="card-heading"><h3>روند روزانه</h3><span>DAILY ACTIVITY</span></div><div id="analytics-chart" class="analytics-chart"><p class="muted">در انتظار داده‌های آماری…</p></div><div class="chart-legend"><span><i class="view-dot"></i> بازدید</span><span><i class="download-dot"></i> دانلود</span></div></div>
+<div class="table-card"><div class="card-heading"><h3>صفحات پربازدید</h3><span>TOP PAGES</span></div><div id="top-pages" class="data-table"><p class="muted">در انتظار داده‌ها…</p></div></div>
+<p class="muted footnote">این آمار شمار رویدادهای ثبت‌شده است؛ ممکن است به‌دلیل مسدودکننده‌های ردیابی، قطع شبکه یا بازشدن مستقیم لینک، با آمار GitHub تفاوت داشته باشد.</p>
+</section>
+<section id="panel-reports" class="panel">
+<div class="panel-intro"><h2>صندوق گزارش‌های کاربران</h2><p>پیام‌ها، پیشنهادها و گزارش خطا را بررسی کنید و وضعیت پیگیری هر مورد را تغییر دهید.</p></div>
+<div class="reports-toolbar"><div class="field"><label for="reports-filter">فیلتر وضعیت</label><select id="reports-filter"><option value="all">همهٔ گزارش‌ها</option><option value="new">جدید</option><option value="seen">دیده‌شده</option><option value="in_progress">در حال بررسی</option><option value="resolved">حل‌شده</option><option value="closed">بسته‌شده</option></select></div><button id="refresh-reports" type="button" class="secondary-button">↻ تازه‌سازی</button></div>
+<div id="reports-list" class="reports-list"><p class="muted">در حال بارگذاری…</p></div>
+</section>
+</div></section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/site-config.js?v=20261229-helio3"></script><script src="assets/admin.js?v=20261229-helio3"></script>
+</body></html>
