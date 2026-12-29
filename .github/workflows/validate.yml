@@ -67,7 +67,8 @@ jobs:
               parser.feed(path.read_text(encoding="utf-8"))
               parser.close()
               html = path.read_text(encoding="utf-8")
-              if "assets/site.js" not in html or "assets/site-config.js" not in html:
+              required_script = "assets/admin.js" if page == "admin.html" else "assets/site.js"
+              if required_script not in html or "assets/site-config.js" not in html:
                   errors.append(f"{page}: required client scripts are not referenced")
               if page == "admin.html" and 'name="robots" content="noindex,nofollow"' not in html:
                   errors.append("admin.html: missing noindex directive")
