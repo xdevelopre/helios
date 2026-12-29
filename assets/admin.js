@@ -11,7 +11,7 @@ function dateText(value){if(!value)return "—";const d=new Date(value);return N
 function humanBytes(bytes){const n=Number(bytes);if(!Number.isFinite(n)||n<=0)return "—";const units=["B","KB","MB","GB"];let v=n,i=0;while(v>=1024&&i<units.length-1){v/=1024;i++}return v.toFixed(i?2:0)+" "+units[i]}
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function safeExternal(url){try{const u=new URL(url);return u.protocol==="https:"?u.href:null}catch{return null}}
-function goPanel(name){$(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.panel===name));$(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));$("#workspace-title").textContent=panelNames[name]||"HELIOS";if(name==="analytics")loadAnalytics();if(name==="reports")loadReports();if(name==="gallery")loadGallery();if(name==="iso")fetchReleases()}
+function goPanel(name){$$(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.panel===name));$$(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));$("#workspace-title").textContent=panelNames[name]||"HELIOS";if(name==="analytics")loadAnalytics();if(name==="reports")loadReports();if(name==="gallery")loadGallery();if(name==="iso")fetchReleases()}
 function logActivity(action,summary){if(!db||!adminUser)return;db.from("helios_admin_activity").insert({actor_id:adminUser.id,action,summary:String(summary||"").slice(0,240)}).then(({error})=>{if(error)console.warn("Activity log:",error.message)})}
 function markUpdated(){const e=$("#last-updated");if(e)e.textContent="به‌روزرسانی: "+dateText(new Date().toISOString())}
 function adminMessage(msg,error=false){message("login-message",msg,error)}

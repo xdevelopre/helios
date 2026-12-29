@@ -25,6 +25,9 @@ jobs:
           node --check assets/site.js
           node --check assets/admin.js
           node --check assets/site-config.js
+          if grep -Fq '$("[data-language]").forEach' assets/site.js; then echo "Invalid single-element language selector"; exit 1; fi
+          if grep -Fq '$(".side-link").forEach' assets/admin.js; then echo "Invalid single-element admin selector"; exit 1; fi
+          if grep -Fq '$(".panel").forEach' assets/admin.js; then echo "Invalid single-element panel selector"; exit 1; fi
       - name: Validate HTML and local references
         run: |
           python3 - <<'PY'
