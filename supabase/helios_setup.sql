@@ -16,8 +16,8 @@ create table if not exists public.helios_site_settings (
   id smallint primary key default 1 check (id = 1),
   site_name text not null default 'HELIOS',
   tagline text not null default 'The Architecture of Light',
-  hero_title text not null default 'A clearer space to create.',
-  hero_description text not null default 'A desktop experience shaped around focus, clarity and control.',
+  hero_title text not null default '',
+  hero_description text not null default '',
   announcement text not null default '',
   updated_at timestamptz not null default now()
 );
@@ -148,11 +148,13 @@ grant insert, update, delete on public.helios_desktop_screenshots to authenticat
 grant insert, update, delete on public.helios_active_iso to authenticated;
 
 -- Analytics: public can insert only the allowed event types; only admins can read.
-grant insert on public.helios_analytics_events to anon, authenticated;
+revoke insert on public.helios_analytics_events from anon, authenticated;
+grant insert (event_type, page_path, release_tag) on public.helios_analytics_events to anon, authenticated;
 grant select on public.helios_analytics_events to authenticated;
 
 -- Reports: public can submit, but cannot read. Authenticated admins can read/update.
-grant insert on public.helios_reports to anon, authenticated;
+revoke insert on public.helios_reports from anon, authenticated;
+grant insert (category, subject, message, contact_email) on public.helios_reports to anon, authenticated;
 grant select, update on public.helios_reports to authenticated;
 
 -- Audit: only an authenticated HELIOS admin can write/read.
